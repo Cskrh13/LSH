@@ -48,18 +48,6 @@
       "type": "maison",
       "validation": "attente",
       "createdAt": "2026-12-20T17:42:17.136Z"
-    },
-    {
-      "id": "d6f74d1c-7720-40f4-81a2-c9b741e8de60",
-      "url": "https://www.seloger.com/classified-search?distributionTypes=Buy&estateTypes=Apartment&featuresIncluded=Parking_Garage&initialQuery=Maison%20autour%20de%20saint%20germain%20en%20layes%20pour%204%20personnes.&locations=eyJwbGFjZUlkIjoiQUQwOEZSMzcxMjIiLCJyYWRpdXMiOjEwLCJwb2x5bGluZSI6InV9YWpIYV91S3hJfGVEfl5wX0R8ckB4ckN8ZEFwYENkdEFkaUJiYEJ2bUFqaEJqb0BwbEJiT25sQnVPaGhCe29AfF9CY25BfnNBaWlCdmRBa2BDeHJAcXJDel5fX0R2SWtlRHdJa2VEe15fX0R5ckBxckN3ZEFrYENfdEFpaUJ9X0JjbkFpaEJ7b0BvbEJ1T3FsQmJPa2hCam9AY2BCdm1BZXRBZGlCfWRBcGBDfXJAeHJDX19AcF9EeUl8ZUQiLCJjb29yZGluYXRlcyI6eyJsYXQiOjQ4LjkxMzQ3OTU3NDIyMjkzLCJsbmciOjIuMDc4NzMwMDMxMjIyMjkyfX0&method=form&numberOfBedroomsMin=2&numberOfRoomsMin=4&priceMax=250000&projectTypes=New_Build,Resale&spaceMin=80",
-      "label": "",
-      "city": "",
-      "price": "",
-      "noteA": null,
-      "noteV": null,
-      "type": "appartement",
-      "validation": "attente",
-      "createdAt": "2026-12-20T17:42:05.070Z"
     }
   ]
 }
