@@ -32,7 +32,7 @@
       "city": "Chanteloup-les-Vignes",
       "price": "235000",
       "noteA": null,
-      "noteV": null,
+      "noteV": 3,
       "type": "maison",
       "validation": "oui",
       "createdAt": "2026-12-20T17:42:32.114Z"
