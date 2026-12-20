@@ -19,7 +19,7 @@
       "label": "La meilleure",
       "city": "Conflans Sainte Honorine",
       "price": "249000",
-      "noteA": null,
+      "noteA": 4,
       "noteV": 4,
       "type": "maison",
       "validation": "oui",
