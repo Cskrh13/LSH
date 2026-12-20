@@ -90,6 +90,7 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
     </div>
   </section>
   <div class="stats" id="stats"></div>
+  <p id="syncStatus" class="notice" role="status">Connexion à la base en ligne…</p>
   <section class="list" id="list" aria-live="polite"></section>
 
 </main>
@@ -116,10 +117,13 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
 <script>
 (() => {
   "use strict";
-  const DATA_URL = "./maisons.json";
+  // À renseigner après le déploiement du Worker Cloudflare.
+  const API_URL = "https://VOTRE-WORKER.VOTRE-COMPTE.workers.dev";
   let entries = [];
   let deleteId = null;
-  let token = "";
+  let writeKey = "";
+  let saveQueue = Promise.resolve();
+  let lastSavedJson = "";
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const normalize = item => ({
@@ -130,18 +134,64 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
     validation: ["oui","non"].includes(item.validation) ? item.validation : "attente",
     createdAt: item.createdAt || new Date().toISOString()
   });
+  function setSync(message, type=""){
+    const node=$("syncStatus");
+    node.textContent=message;
+    node.className="notice"+(type ? " "+type : "");
+  }
+  async function apiRequest(method, body){
+    if(API_URL.includes("VOTRE-WORKER")) throw new Error("L'adresse de l'API Cloudflare n'est pas encore configurée dans index.html.");
+    const headers={"Accept":"application/json"};
+    if(method==="PUT"){
+      if(!writeKey){
+        writeKey=prompt("Clé d'écriture de la base en ligne (Cloudflare) :") || "";
+        if(!writeKey) throw new Error("Enregistrement annulé : clé non renseignée.");
+      }
+      headers["Content-Type"]="application/json";
+      headers["X-Write-Key"]=writeKey;
+    }
+    const response=await fetch(API_URL,{method,headers,body:method==="PUT"?JSON.stringify(body):undefined});
+    const result=await response.json().catch(()=>({}));
+    if(response.status===401){writeKey="";throw new Error("Clé d'écriture incorrecte.");}
+    if(!response.ok) throw new Error(result.error || "Erreur de communication avec l'API.");
+    return result;
+  }
   async function load(){
     try{
-      const response = await fetch(DATA_URL,{cache:"no-store"});
-      if(!response.ok) throw new Error("Fichier JSON introuvable");
-      const data = await response.json();
-      entries = Array.isArray(data) ? data.map(normalize) : (Array.isArray(data.annonces) ? data.annonces.map(normalize) : []);
-      $("syncInfo").textContent = "Fichier chargé : "+DATA_URL;
+      const data=await apiRequest("GET");
+      const list=Array.isArray(data)?data:data.annonces;
+      if(!Array.isArray(list)) throw new Error("Format JSON reçu invalide.");
+      entries=list.map(normalize);
+      lastSavedJson=jsonText();
+      setSync("Base en ligne connectée · "+entries.length+" annonce(s) chargée(s).","success");
     }catch(error){
-      entries = [];
-      $("syncInfo").textContent = "Aucun fichier maisons.json accessible : une liste vide est affichée. Ajoutez maisons.json au dépôt pour conserver les données entre les visites.";
+      entries=[];
+      setSync("Base en ligne indisponible : "+error.message,"error");
     }
     render();
+  }
+  async function saveOnline(){
+    const snapshot=jsonText();
+    saveQueue=saveQueue.catch(()=>{}).then(async()=>{
+      if(snapshot===lastSavedJson) return;
+      setSync("Enregistrement des modifications…");
+      await apiRequest("PUT",{version:1,annonces:JSON.parse(snapshot).annonces});
+      lastSavedJson=snapshot;
+      setSync("Modifications enregistrées en ligne.","success");
+    });
+    try{await saveQueue;}
+    catch(error){setSync("Échec de l'enregistrement : "+error.message,"error");throw error;}
+  }
+  async function mutate(action){
+    const previous=JSON.stringify(entries);
+    action();
+    render();
+    try{await saveOnline();}
+    catch(error){
+      entries=JSON.parse(previous).map(normalize);
+      render();
+      alert("La modification n'a pas été enregistrée en ligne.\n"+error.message);
+    }
   }
   function jsonText(){ return JSON.stringify({version:1,annonces:entries},null,2)+"\n"; }
   function render(){
@@ -158,7 +208,7 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
       const title=item.label.trim() || item.url;
       return `<article class="house">
         <div class="house-main">
-          <div class="house-title">${esc(title)}</div>
+          ${item.label.trim() ? `<div class="house-title">${esc(item.label)}</div>` : ""}
           <a class="house-url" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.url)}</a>
           <div class="house-meta"><span class="tag type-icon" role="img" aria-label="${item.type==="maison"?"Maison":"Appartement"}" title="${item.type==="maison"?"Maison":"Appartement"}">${item.type==="maison" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9 21v-7h6v7"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3h14v18M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg>'}</span><span class="status ${cls}">${status}</span></div>
         </div>
@@ -175,7 +225,7 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
     const del=event.target.closest("[data-delete]");
     if(vote){
       const item=entries.find(x=>x.id===vote.dataset.id);
-      if(item){ item.validation=item.validation===vote.dataset.vote?"attente":vote.dataset.vote; render(); }
+      if(item){ mutate(()=>{item.validation=item.validation===vote.dataset.vote?"attente":vote.dataset.vote;}); }
     }
     if(del){
       deleteId=del.dataset.delete;
@@ -191,12 +241,14 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
     let url=$("url").value.trim();
     try{ const parsed=new URL(url); if(!["http:","https:"].includes(parsed.protocol)) throw new Error(); url=parsed.href; }
     catch{ alert("Veuillez saisir une adresse web valide (http ou https)."); return; }
-    entries.unshift(normalize({url,type:$("kind").value,label:$("label").value.trim(),validation:"attente"}));
-    $("addForm").reset(); $("addDialog").close(); render();
+    const newEntry=normalize({url,type:$("kind").value,label:$("label").value.trim(),validation:"attente"});
+    $("addForm").reset(); $("addDialog").close();
+    mutate(()=>entries.unshift(newEntry));
   });
   $("cancelDelete").addEventListener("click",()=>$("confirmDialog").close());
   $("confirmDelete").addEventListener("click",()=>{
-    entries=entries.filter(x=>x.id!==deleteId); deleteId=null; $("confirmDialog").close(); render();
+    const id=deleteId; deleteId=null; $("confirmDialog").close();
+    mutate(()=>{entries=entries.filter(x=>x.id!==id);});
   });
   function download(){
     const blob=new Blob([jsonText()],{type:"application/json;charset=utf-8"});
@@ -211,7 +263,7 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
       const list=Array.isArray(data)?data:data.annonces;
       if(!Array.isArray(list)) throw new Error("Le JSON doit contenir un tableau ou une propriété « annonces ».");
       if(!confirm("Remplacer la liste actuelle par "+list.length+" annonce(s) importée(s) ?")) return;
-      entries=list.map(normalize); render();
+      await mutate(()=>{entries=list.map(normalize);});
     }catch(error){alert("Import impossible : "+error.message);}
     finally{event.target.value="";}
   });
