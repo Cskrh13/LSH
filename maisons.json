@@ -2,6 +2,14 @@
   "version": 1,
   "annonces": [
     {
+      "id": "7048ba56-7fe6-4a9d-a057-7597f9536759",
+      "url": "https://www.seloger.com/annonce/achat/ile-de-france/yvelines-78/chanteloup-les-vignes-78570/26U53LD4AE1N?serp_view=list&search=distributionTypes%3DBuy%26estateTypes%3DHouse%26featuresIncluded%3DParking_Garage%26initialQuery%3DMaison+autour+de+saint+germain+en+layes+pour+4+personnes.%26locations%3DeyJwbGFjZUlkIjoiQUQwOEZSMzcxMjIiLCJyYWRpdXMiOjEwLCJwb2x5bGluZSI6InV9YWpIYV91S3hJfGVEfl5wX0R8ckB4ckN8ZEFwYENkdEFkaUJiYEJ2bUFqaEJqb0BwbEJiT25sQnVPaGhCe29AfF9CY25BfnNBaWlCdmRBa2BDeHJAcXJDel5fX0R2SWtlRHdJa2VEe15fX0R5ckBxckN3ZEFrYENfdEFpaUJ9X0JjbkFpaEJ7b0BvbEJ1T3FsQmJPa2hCam9AY2BCdm1BZXRBZGlCfWRBcGBDfXJAeHJDX19AcF9EeUl8ZUQiLCJjb29yZGluYXRlcyI6eyJsYXQiOjQ4LjkxMzQ3OTU3NDIyMjkzLCJsbmciOjIuMDc4NzMwMDMxMjIyMjkyfX0%26method%3Dform%26numberOfBedroomsMin%3D2%26numberOfRoomsMin%3D4%26priceMax%3D250000%26projectTypes%3DNew_Build%2CResale%26spaceMin%3D80#ln=classified_search_results&m=classified_search_results_classified_classified_detail_XL",
+      "label": "",
+      "type": "maison",
+      "validation": "attente",
+      "createdAt": "2026-12-20T17:42:32.114Z"
+    },
+    {
       "id": "f482eb5b-5c0e-453f-b2e9-6964f453ddeb",
       "url": "https://www.seloger.com/annonce/achat/ile-de-france/yvelines-78/les-mureaux-78130/26IMBTTDC68S?serp_view=list&search=distributionTypes%3DBuy%26estateTypes%3DHouse%26featuresIncluded%3DParking_Garage%26initialQuery%3DMaison+autour+de+saint+germain+en+layes+pour+4+personnes.%26locations%3DeyJwbGFjZUlkIjoiQUQwOEZSMzcxMjIiLCJyYWRpdXMiOjE1LCJwb2x5bGluZSI6Im12ampIYV91S2ZPdHlGYG9AfG9GfmxBfHxFfGdCaGFFeH5CZH5DeHBDYHVCYn1DamdBaGNEfFZmY0RnWHp8Q29oQWxwQ3l1Qmp-Qm9-Q25nQl9hRXRsQWV8RXhuQHtuRmJPaXhGY09peEZ5bkB7bkZ1bEFlfEVvZ0JfYUVrfkJvfkNtcEN5dUJ7fENvaEFnY0RnWGljRHxWY31DamdBeXBDYHVCeX5CZH5DfWdCaGFFX21BfHxFYW9AfG9GZ090eUYiLCJjb29yZGluYXRlcyI6eyJsYXQiOjQ4LjkxMzQ3OTU3NDIyMjkzLCJsbmciOjIuMDc4NzMwMDMxMjIyMjkyfX0%26method%3Dform%26numberOfBedroomsMin%3D2%26numberOfRoomsMin%3D4%26priceMax%3D250000%26projectTypes%3DNew_Build%2CResale#ln=classified_search_results&m=classified_search_results_classified_classified_detail_XL",
       "label": "",
