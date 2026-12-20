@@ -8,7 +8,7 @@
       "city": "Conflans Sainte Honorine",
       "price": "249000",
       "noteA": null,
-      "noteV": null,
+      "noteV": 3,
       "type": "maison",
       "validation": "oui",
       "createdAt": "2026-12-20T17:42:43.709Z"
