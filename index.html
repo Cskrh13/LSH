@@ -37,16 +37,27 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .list{display:grid;gap:12px}
 .house{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;align-items:center}
 .house-main{min-width:0}
+.house-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .house-title{font-size:16px;font-weight:600;overflow-wrap:anywhere}
-.house-url{display:block;color:var(--blue);font-size:13px;overflow-wrap:anywhere;margin-top:3px}
+.average{display:inline-flex;align-items:center;border-radius:99px;background:var(--surface-2);padding:2px 9px;color:var(--blue-dark);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.house-info{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px;color:var(--muted);font-size:13px}
+.house-info strong{color:var(--ink);font-weight:600}
+.house-link{display:inline-grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:8px;background:var(--surface-2);color:var(--blue);opacity:var(--icon-opacity,.5);transition:opacity .15s ease}
+.house-link:hover{opacity:1}
+.house-link svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.house-detail{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.house-detail input{width:auto;min-width:145px;max-width:210px;padding:5px 8px;font-size:12px}
+.house-detail input.price{min-width:110px;width:125px}
+.rating-control{display:grid;justify-items:center;gap:2px}
+.rating-control label{font-size:11px;font-weight:700;color:var(--muted);line-height:1}
+.rating-control select{width:65px;padding:7px 5px;font-size:13px;text-align:center}
 .house-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}
 .tag{display:inline-flex;align-items:center;border-radius:99px;background:var(--surface-2);padding:3px 9px;color:#425563;font-size:12px}.type-icon{width:30px;height:28px;justify-content:center;padding:4px;border-radius:7px}.type-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .status{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px}
 .status.yes{background:var(--green-bg);color:var(--green)}.status.no{background:var(--red-bg);color:var(--red)}.status.wait{background:#edf0f2;color:#64727b}
-.house-actions{display:flex;gap:7px;align-items:center}
-.vote{width:39px;height:39px;padding:0;border:1px solid var(--line);background:#fff;font-size:18px}
-.vote.good{color:var(--green)}.vote.bad{color:var(--red)}
-.vote.selected-good{background:var(--green-bg);border-color:#9bc9ad}.vote.selected-bad{background:var(--red-bg);border-color:#e1aaaa}
+.house-actions{display:flex;gap:9px;align-items:center}
+.rating-control select{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+
 .empty{background:var(--surface);border:1px dashed #b9c6cf;border-radius:var(--radius);padding:38px;text-align:center;color:var(--muted)}
 .empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 footer{max-width:1120px;margin:28px auto 40px;padding:0 24px;color:var(--muted);font-size:12px}
@@ -70,7 +81,7 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
 @media(max-width:650px){
  .header-inner{padding:15px 17px}main{padding:0 15px;margin-top:22px}
  .intro{align-items:flex-start;flex-direction:column}.house{grid-template-columns:1fr}
- .house-actions{justify-content:flex-end}.settings-grid{grid-template-columns:1fr}.settings-grid .wide{grid-column:auto}
+ .house-actions{justify-content:flex-end;flex-wrap:wrap}.house-detail input{max-width:100%;flex:1}.settings-grid{grid-template-columns:1fr}.settings-grid .wide{grid-column:auto}
 }
 </style>
 </head>
@@ -103,6 +114,8 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
       <div class="field"><label for="url">Adresse du lien</label><input id="url" type="url" placeholder="https://…" required></div>
       <div class="field"><label for="kind">Type de bien</label><select id="kind" required><option value="maison">Maison</option><option value="appartement">Appartement</option></select></div>
       <div class="field"><label for="label">Intitulé (facultatif)</label><input id="label" placeholder="Ex. Maison avec jardin"></div>
+      <div class="field"><label for="city">Ville</label><input id="city" placeholder="Ex. Conflans-Sainte-Honorine"></div>
+      <div class="field"><label for="price">Prix (€)</label><input id="price" type="number" min="0" step="1000" placeholder="Ex. 245000"></div>
       <p class="help">Le lien sera ajouté au fichier JSON avec le type de bien et un statut « à évaluer ».</p>
     </div>
     <div class="modal-actions"><button class="secondary" type="button" id="cancelAdd">Annuler</button><button class="primary" type="submit">Ajouter</button></div>
@@ -130,6 +143,10 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
     id: String(item.id || (crypto.randomUUID ? crypto.randomUUID() : Date.now()+"-"+Math.random())),
     url: String(item.url || ""),
     label: String(item.label || ""),
+    city: String(item.city || item.ville || ""),
+    price: item.price === "" || item.price == null ? "" : String(item.price),
+    noteA: item.noteA == null || item.noteA === "" ? null : Math.max(0, Math.min(5, Number(item.noteA))),
+    noteV: item.noteV == null || item.noteV === "" ? null : Math.max(0, Math.min(5, Number(item.noteV))),
     type: item.type === "appartement" ? "appartement" : "maison",
     validation: ["oui","non"].includes(item.validation) ? item.validation : "attente",
     createdAt: item.createdAt || new Date().toISOString()
@@ -202,37 +219,62 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
       $("list").innerHTML='<div class="empty"><strong>Aucun lien enregistré</strong>Utilisez « Ajouter un lien » pour commencer la liste.</div>';
       return;
     }
+    const ratingSelect=(item,key,label)=>`<div class="rating-control"><label for="${key}-${esc(item.id)}">${label}</label><select id="${key}-${esc(item.id)}" data-rating="${key}" data-id="${esc(item.id)}" aria-label="Notation ${label}"><option value="">— / 5</option>${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${item[key]===n?"selected":""}>${n} / 5</option>`).join("")}</select></div>`;
     $("list").innerHTML=entries.map(item=>{
       const status=item.validation==="oui"?"Validé":item.validation==="non"?"Non retenu":"À évaluer";
       const cls=item.validation==="oui"?"yes":item.validation==="non"?"no":"wait";
-      const title=item.label.trim() || item.url;
+      const title=item.label.trim() || "Annonce immobilière";
+      const average=item.noteA!==null && item.noteV!==null ? (item.noteA+item.noteV)/2 : null;
+      const opacity=average===null ? .25 : .18 + .82*(average/5);
+      const price=item.price!=="" ? `${Number(item.price).toLocaleString("fr-FR")} €` : "";
+      const houseSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9 21v-7h6v7"/></svg>';
+      const apartmentSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3h14v18M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg>';
       return `<article class="house">
         <div class="house-main">
-          ${item.label.trim() ? `<div class="house-title">${esc(item.label)}</div>` : ""}
-          <a class="house-url" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.url)}</a>
-          <div class="house-meta"><span class="tag type-icon" role="img" aria-label="${item.type==="maison"?"Maison":"Appartement"}" title="${item.type==="maison"?"Maison":"Appartement"}">${item.type==="maison" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9 21v-7h6v7"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3h14v18M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg>'}</span><span class="status ${cls}">${status}</span></div>
+          <div class="house-heading">
+            <div class="house-title">${esc(title)}</div>
+            <span class="average" title="Moyenne des notations A et V">${average===null?"—":average.toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" / 5"}</span>
+          </div>
+          <div class="house-info">
+            <a class="house-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir l'annonce" title="Ouvrir l'annonce" style="--icon-opacity:${opacity}">${item.type==="maison"?houseSvg:apartmentSvg}</a>
+            <span>${esc(item.city || "Ville à renseigner")}</span>
+            <strong>${esc(price || "Prix à renseigner")}</strong>
+          </div>
+          <div class="house-detail">
+            <input type="text" data-field="city" data-id="${esc(item.id)}" value="${esc(item.city)}" placeholder="Ville" aria-label="Ville de l'annonce">
+            <input class="price" type="number" min="0" step="1000" data-field="price" data-id="${esc(item.id)}" value="${esc(item.price)}" placeholder="Prix (€)" aria-label="Prix de l'annonce en euros">
+          </div>
+          <div class="house-meta"><span class="status ${cls}">${status}</span></div>
         </div>
         <div class="house-actions">
-          <button class="vote good ${item.validation==="oui"?"selected-good":""}" data-vote="oui" data-id="${esc(item.id)}" aria-label="Valider ce lien" title="Valider">👍</button>
-          <button class="vote bad ${item.validation==="non"?"selected-bad":""}" data-vote="non" data-id="${esc(item.id)}" aria-label="Ne pas retenir ce lien" title="Ne pas retenir">👎</button>
+          ${ratingSelect(item,"noteA","A")}
+          ${ratingSelect(item,"noteV","V")}
           <button class="icon-btn delete" data-delete="${esc(item.id)}" aria-label="Supprimer ce lien" title="Supprimer">−</button>
         </div>
       </article>`;
     }).join("");
   }
   $("list").addEventListener("click",event=>{
-    const vote=event.target.closest("[data-vote]");
     const del=event.target.closest("[data-delete]");
-    if(vote){
-      const item=entries.find(x=>x.id===vote.dataset.id);
-      if(item){ mutate(()=>{item.validation=item.validation===vote.dataset.vote?"attente":vote.dataset.vote;}); }
-    }
     if(del){
       deleteId=del.dataset.delete;
       const item=entries.find(x=>x.id===deleteId);
       $("confirmText").textContent='Supprimer « '+(item?.label || item?.url || "ce lien")+' » ?';
       $("confirmDialog").showModal();
     }
+  });
+  $("list").addEventListener("change",event=>{
+    const control=event.target.closest("[data-rating], [data-field]");
+    if(!control)return;
+    const item=entries.find(x=>x.id===control.dataset.id);
+    if(!item)return;
+    const key=control.dataset.rating || control.dataset.field;
+    const value=control.value;
+    mutate(()=>{
+      if(key==="noteA" || key==="noteV") item[key]=value===""?null:Number(value);
+      else if(key==="city") item.city=value.trim();
+      else if(key==="price") item.price=value===""?"":String(Math.max(0,Number(value)));
+    });
   });
   $("addBtn").addEventListener("click",()=>$("addDialog").showModal());
   $("cancelAdd").addEventListener("click",()=>$("addDialog").close());
@@ -241,7 +283,7 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
     let url=$("url").value.trim();
     try{ const parsed=new URL(url); if(!["http:","https:"].includes(parsed.protocol)) throw new Error(); url=parsed.href; }
     catch{ alert("Veuillez saisir une adresse web valide (http ou https)."); return; }
-    const newEntry=normalize({url,type:$("kind").value,label:$("label").value.trim(),validation:"attente"});
+    const newEntry=normalize({url,type:$("kind").value,label:$("label").value.trim(),city:$("city").value.trim(),price:$("price").value,validation:"attente"});
     $("addForm").reset(); $("addDialog").close();
     mutate(()=>entries.unshift(newEntry));
   });
