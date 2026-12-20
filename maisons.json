@@ -2,6 +2,14 @@
   "version": 1,
   "annonces": [
     {
+      "id": "7210f93c-fd63-46da-bcd4-175a9c5ec0e6",
+      "url": "https://www.seloger.com/annonce/achat/ile-de-france/yvelines-78/carrieres-sous-poissy-78955/26L9B2EJ32RW?serp_view=list&search=distributionTypes%3DBuy%26estateTypes%3DHouse%26featuresIncluded%3DParking_Garage%26initialQuery%3DMaison+autour+de+saint+germain+en+layes+pour+4+personnes.%26locations%3DeyJwbGFjZUlkIjoiQUQwOEZSMzcxMjIiLCJyYWRpdXMiOjE1LCJwb2x5bGluZSI6Im12ampIYV91S2ZPdHlGYG9AfG9GfmxBfHxFfGdCaGFFeH5CZH5DeHBDYHVCYn1DamdBaGNEfFZmY0RnWHp8Q29oQWxwQ3l1Qmp-Qm9-Q25nQl9hRXRsQWV8RXhuQHtuRmJPaXhGY09peEZ5bkB7bkZ1bEFlfEVvZ0JfYUVrfkJvfkNtcEN5dUJ7fENvaEFnY0RnWGljRHxWY31DamdBeXBDYHVCeX5CZH5DfWdCaGFFX21BfHxFYW9AfG9GZ090eUYiLCJjb29yZGluYXRlcyI6eyJsYXQiOjQ4LjkxMzQ3OTU3NDIyMjkzLCJsbmciOjIuMDc4NzMwMDMxMjIyMjkyfX0%26method%3Dform%26numberOfBedroomsMin%3D2%26numberOfRoomsMin%3D4%26priceMax%3D250000%26projectTypes%3DNew_Build%2CResale#ln=classified_search_results&m=classified_search_results_classified_classified_detail_XL",
+      "label": "",
+      "type": "maison",
+      "validation": "attente",
+      "createdAt": "2026-12-20T17:42:17.136Z"
+    },
+    {
       "id": "d6f74d1c-7720-40f4-81a2-c9b741e8de60",
       "url": "https://www.seloger.com/classified-search?distributionTypes=Buy&estateTypes=Apartment&featuresIncluded=Parking_Garage&initialQuery=Maison%20autour%20de%20saint%20germain%20en%20layes%20pour%204%20personnes.&locations=eyJwbGFjZUlkIjoiQUQwOEZSMzcxMjIiLCJyYWRpdXMiOjEwLCJwb2x5bGluZSI6InV9YWpIYV91S3hJfGVEfl5wX0R8ckB4ckN8ZEFwYENkdEFkaUJiYEJ2bUFqaEJqb0BwbEJiT25sQnVPaGhCe29AfF9CY25BfnNBaWlCdmRBa2BDeHJAcXJDel5fX0R2SWtlRHdJa2VEe15fX0R5ckBxckN3ZEFrYENfdEFpaUJ9X0JjbkFpaEJ7b0BvbEJ1T3FsQmJPa2hCam9AY2BCdm1BZXRBZGlCfWRBcGBDfXJAeHJDX19AcF9EeUl8ZUQiLCJjb29yZGluYXRlcyI6eyJsYXQiOjQ4LjkxMzQ3OTU3NDIyMjkzLCJsbmciOjIuMDc4NzMwMDMxMjIyMjkyfX0&method=form&numberOfBedroomsMin=2&numberOfRoomsMin=4&priceMax=250000&projectTypes=New_Build,Resale&spaceMin=80",
       "label": "",
