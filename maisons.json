@@ -8,7 +8,7 @@
       "city": "Satrouville",
       "price": "230000",
       "noteA": null,
-      "noteV": null,
+      "noteV": 3,
       "type": "maison",
       "validation": "attente",
       "createdAt": "2026-12-20T17:59:47.800Z"
