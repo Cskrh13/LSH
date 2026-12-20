@@ -7,7 +7,7 @@
       "label": "",
       "city": "Satrouville",
       "price": "230000",
-      "noteA": null,
+      "noteA": 4,
       "noteV": 3,
       "type": "maison",
       "validation": "attente",
