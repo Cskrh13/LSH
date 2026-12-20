@@ -40,7 +40,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .house-title{font-size:16px;font-weight:600;overflow-wrap:anywhere}
 .house-url{display:block;color:var(--blue);font-size:13px;overflow-wrap:anywhere;margin-top:3px}
 .house-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}
-.tag{display:inline-flex;align-items:center;border-radius:99px;background:var(--surface-2);padding:3px 9px;color:#425563;font-size:12px}
+.tag{display:inline-flex;align-items:center;border-radius:99px;background:var(--surface-2);padding:3px 9px;color:#425563;font-size:12px}.type-icon{width:30px;height:28px;justify-content:center;padding:4px;border-radius:7px}.type-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .status{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px}
 .status.yes{background:var(--green-bg);color:var(--green)}.status.no{background:var(--red-bg);color:var(--red)}.status.wait{background:#edf0f2;color:#64727b}
 .house-actions{display:flex;gap:7px;align-items:center}
@@ -84,6 +84,7 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
     <div><h2>Liens enregistrés</h2><p>Centraliser les annonces et suivre leur validation.</p></div>
     <div class="actions">
       <button class="secondary" id="importBtn" type="button">Importer un JSON</button>
+      <button class="secondary" id="downloadBtn" type="button">Télécharger le JSON</button>
       <button class="primary" id="addBtn" type="button">＋ Ajouter un lien</button>
       <input id="jsonFile" type="file" accept=".json,application/json" hidden>
     </div>
@@ -91,22 +92,8 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
   <div class="stats" id="stats"></div>
   <section class="list" id="list" aria-live="polite"></section>
 
-  <details class="settings">
-    <summary>Publication et fichier JSON</summary>
-    <div class="settings-grid">
-      <div class="field"><label for="owner">Propriétaire du dépôt GitHub</label><input id="owner" placeholder="ex. Cskrh13"></div>
-      <div class="field"><label for="repo">Nom du dépôt</label><input id="repo" placeholder="ex. Synapses"></div>
-      <div class="field wide"><label for="jsonPath">Chemin du fichier JSON dans le dépôt</label><input id="jsonPath" value="maisons.json"></div>
-      <div class="field wide"><label for="token">Jeton GitHub (fine-grained, contenu du dépôt en écriture)</label><input id="token" type="password" autocomplete="off" placeholder="ghp_… ou github_pat_…"><p class="help">Le jeton reste uniquement dans la mémoire de cette page : il n'est pas enregistré dans le navigateur ni dans le JSON. Ne partagez pas cette page avec le jeton saisi.</p></div>
-      <div class="wide actions">
-        <button class="secondary" id="downloadBtn" type="button">Télécharger le JSON</button>
-        <button class="primary" id="publishBtn" type="button">Publier le JSON sur GitHub</button>
-      </div>
-    </div>
-    <p class="help" id="syncInfo">Le fichier chargé par défaut est ./maisons.json. Si le fichier est absent, une liste vide est créée.</p>
-  </details>
 </main>
-<footer>Les liens et leur statut sont stockés dans un fichier JSON. La validation est indépendante de la suppression.</footer>
+<footer>Les liens et leur statut sont gérés dans cette page. Pensez à télécharger le JSON après vos modifications pour conserver la liste.</footer>
 
 <dialog id="addDialog">
   <form id="addForm">
@@ -173,7 +160,7 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
         <div class="house-main">
           <div class="house-title">${esc(title)}</div>
           <a class="house-url" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.url)}</a>
-          <div class="house-meta"><span class="tag">${item.type==="maison"?"Maison":"Appartement"}</span><span class="status ${cls}">${status}</span></div>
+          <div class="house-meta"><span class="tag type-icon" role="img" aria-label="${item.type==="maison"?"Maison":"Appartement"}" title="${item.type==="maison"?"Maison":"Appartement"}">${item.type==="maison" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9 21v-7h6v7"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3h14v18M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></svg>'}</span><span class="status ${cls}">${status}</span></div>
         </div>
         <div class="house-actions">
           <button class="vote good ${item.validation==="oui"?"selected-good":""}" data-vote="oui" data-id="${esc(item.id)}" aria-label="Valider ce lien" title="Valider">👍</button>
@@ -216,7 +203,6 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
     const link=document.createElement("a"); const objectUrl=URL.createObjectURL(blob);
     link.href=objectUrl; link.download="maisons.json"; link.click(); URL.revokeObjectURL(objectUrl);
   }
-  $("downloadBtn").addEventListener("click",download);
   $("importBtn").addEventListener("click",()=>$("jsonFile").click());
   $("jsonFile").addEventListener("change",async event=>{
     const file=event.target.files[0]; if(!file)return;
@@ -229,31 +215,7 @@ input,select{width:100%;padding:11px 12px;border:1px solid #c8d2d9;border-radius
     }catch(error){alert("Import impossible : "+error.message);}
     finally{event.target.value="";}
   });
-  $("publishBtn").addEventListener("click",async()=>{
-    const owner=$("owner").value.trim(), repo=$("repo").value.trim(), path=$("jsonPath").value.trim(), accessToken=$("token").value.trim();
-    if(!owner||!repo||!path||!accessToken){alert("Renseignez le propriétaire, le dépôt, le chemin du JSON et le jeton GitHub.");return;}
-    if(!confirm("Publier "+entries.length+" annonce(s) dans "+owner+"/"+repo+" — "+path+" ?"))return;
-    token=accessToken;
-    const button=$("publishBtn"); button.disabled=true; button.textContent="Publication…";
-    try{
-      const api="https://api.github.com/repos/"+encodeURIComponent(owner)+"/"+encodeURIComponent(repo)+"/contents/"+path.split("/").map(encodeURIComponent).join("/");
-      const headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"};
-      let sha;
-      const existing=await fetch(api,{headers});
-      if(existing.ok){const current=await existing.json();sha=current.sha;}
-      else if(existing.status!==404){const e=await existing.json();throw new Error(e.message||"Lecture du fichier impossible.");}
-      const content=btoa(unescape(encodeURIComponent(jsonText())));
-      const payload={message:"Mise à jour de la liste des maisons et appartements",content};
-      if(sha)payload.sha=sha;
-      const response=await fetch(api,{method:"PUT",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify(payload)});
-      const result=await response.json();
-      if(!response.ok)throw new Error(result.message||"GitHub a refusé la publication.");
-      $("syncInfo").textContent="JSON publié sur GitHub. Le site peut nécessiter quelques instants pour afficher la mise à jour.";
-      alert("Publication réussie. Le fichier maisons.json a été mis à jour dans le dépôt.");
-      $("token").value="";
-    }catch(error){alert("Publication impossible : "+error.message+"\nVérifiez les droits du jeton et le nom du dépôt.");}
-    finally{token="";button.disabled=false;button.textContent="Publier le JSON sur GitHub";}
-  });
+
   load();
 })();
 </script>
