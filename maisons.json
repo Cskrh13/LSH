@@ -43,7 +43,7 @@
       "label": "",
       "city": "Mureaux",
       "price": "219500",
-      "noteA": null,
+      "noteA": 3,
       "noteV": 3,
       "type": "maison",
       "validation": "non",
