@@ -8,7 +8,7 @@
       "city": "Carrière sous poissy",
       "price": "206000",
       "noteA": null,
-      "noteV": null,
+      "noteV": 2,
       "type": "maison",
       "validation": "attente",
       "createdAt": "2026-12-21T22:57:28.903Z"
@@ -19,7 +19,7 @@
       "label": "",
       "city": "Satrouville",
       "price": "230000",
-      "noteA": 4,
+      "noteA": 3,
       "noteV": 3,
       "type": "maison",
       "validation": "attente",
