@@ -55,7 +55,7 @@
       "label": "",
       "city": "Carrière-sous-Poissy",
       "price": "229900",
-      "noteA": null,
+      "noteA": 1,
       "noteV": 3,
       "type": "maison",
       "validation": "attente",
