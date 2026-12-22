@@ -20,7 +20,7 @@
       "city": "Andresy",
       "price": "254000",
       "noteA": null,
-      "noteV": null,
+      "noteV": 3,
       "type": "appartement",
       "validation": "attente",
       "createdAt": "2026-12-22T11:47:29.144Z"
