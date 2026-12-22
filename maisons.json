@@ -8,7 +8,7 @@
       "city": "Jouy le moutier",
       "price": "270000",
       "noteA": null,
-      "noteV": null,
+      "noteV": 1,
       "type": "maison",
       "validation": "attente",
       "createdAt": "2026-12-22T11:50:42.100Z"
