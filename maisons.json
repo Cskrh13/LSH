@@ -2,6 +2,18 @@
   "version": 1,
   "annonces": [
     {
+      "id": "2b9de3bb-5767-48a1-af46-4af9bbc4ff1c",
+      "url": "https://www.vicenzimmobilier.fr/fiches/4-40-26_61576563/maison-de-8-pieces-a-vendre-a-jouy-le-moutier-ref-9094.html?search_id=1885276287369317&offset=10&page=2&sort=PRODUCT_LIST_PRICEa",
+      "label": "C'est la campagne",
+      "city": "Jouy le moutier",
+      "price": "270000",
+      "noteA": null,
+      "noteV": null,
+      "type": "maison",
+      "validation": "attente",
+      "createdAt": "2026-12-22T11:50:42.100Z"
+    },
+    {
       "id": "f2a2a21c-4776-47ad-81c7-58de799dcee5",
       "url": "https://www.vicenzimmobilier.fr/fiches/3-33-30_61890440/andresy-triplex-de-114m2-jardin-privatif-4-chambres-compromis-appartement-maison.html?search_id=1885276287369317&offset=&",
       "label": "Triplex avec jardin",
