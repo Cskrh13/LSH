@@ -2,6 +2,18 @@
   "version": 1,
   "annonces": [
     {
+      "id": "1b1fe19b-74f5-4613-b468-34b8b9245bbc",
+      "url": "https://www.vicenzimmobilier.fr/fiches/3-33-31_60938180/appartement-duplex-120-06-m2.html?search_id=1885276287369317&offset=&",
+      "label": "Duplex sans jardin",
+      "city": "Andresy",
+      "price": "250000",
+      "noteA": null,
+      "noteV": null,
+      "type": "appartement",
+      "validation": "attente",
+      "createdAt": "2026-12-22T11:45:29.856Z"
+    },
+    {
       "id": "fb9e4171-8fcd-4ed3-8b56-aeb904ea04f7",
       "url": "https://www.seloger.com/annonce/achat/ile-de-france/yvelines-78/andresy-78570/26ZV4EGLN91H?utm_medium=mobile-app&utm_source=sl-android-phone&utm_campaign=on-site_message-sharing&utm_content=cdp&utm_term=sharing",
       "label": "Appartement",
