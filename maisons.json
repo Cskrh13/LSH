@@ -43,7 +43,7 @@
       "label": "A retaper",
       "city": "Beynes",
       "price": "179000",
-      "noteA": null,
+      "noteA": 3,
       "noteV": 3,
       "type": "maison",
       "validation": "attente",
