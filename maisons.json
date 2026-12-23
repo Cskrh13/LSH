@@ -2,6 +2,18 @@
   "version": 1,
   "annonces": [
     {
+      "id": "848d01f1-0a8f-4f88-9e4e-374643633d06",
+      "url": "https://www.vicenzimmobilier.fr/fiches/4-40-26_61878750/maison-individuelle-6-pieces-a-vendre-a-chanteloup-les-vignes-ref-6071.html?search_id=1885362777085029&offset=16&page=2&sort=PRODUCT_LIST_PRICEa",
+      "label": "maison 6 pieces plus chère",
+      "city": "chanteloup les vignes",
+      "price": "299000",
+      "noteA": null,
+      "noteV": null,
+      "type": "maison",
+      "validation": "attente",
+      "createdAt": "2026-12-23T10:54:02.349Z"
+    },
+    {
       "id": "60aea384-47dd-41b5-b5b2-2ddfdd99b8af",
       "url": "https://www.vicenzimmobilier.fr/fiches/4-40-26_61482617/maison-5-pieces-a-vendre-a-conflans-sainte-honorine-quartier-chennevieres.html?search_id=1885362777085029&offset=15&page=2&sort=PRODUCT_LIST_PRICEa",
       "label": "un peu chere mais sympa",
