@@ -7,7 +7,7 @@
       "label": "Triplex avec jardin",
       "city": "Andresy",
       "price": "254000",
-      "noteA": null,
+      "noteA": 4,
       "noteV": 3,
       "type": "appartement",
       "validation": "attente",
