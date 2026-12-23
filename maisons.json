@@ -56,7 +56,7 @@
       "city": "Andresy",
       "price": "259000",
       "noteA": null,
-      "noteV": null,
+      "noteV": 1,
       "type": "maison",
       "validation": "attente",
       "createdAt": "2026-12-23T10:50:19.014Z"
