@@ -2,6 +2,18 @@
   "version": 1,
   "annonces": [
     {
+      "id": "af765b72-5a1a-46ed-a3e0-dd18fcda990c",
+      "url": "https://www.vicenzimmobilier.fr/fiches/4-40-26_61875459/maison-conflans-sainte-honorine-5-piece-s-80-m2-edifiee-sur-390-m2-de-terrain.html?search_id=1885362777085029&offset=14&page=2&sort=PRODUCT_LIST_PRICEa",
+      "label": "mitoyen sympa",
+      "city": "conflans sainte honorine",
+      "price": "299000",
+      "noteA": null,
+      "noteV": null,
+      "type": "maison",
+      "validation": "attente",
+      "createdAt": "2026-12-23T10:52:09.974Z"
+    },
+    {
       "id": "64bad62d-f7c1-4a57-8047-4ec0980259b0",
       "url": "https://www.vicenzimmobilier.fr/fiches/3-33-30_58242401/andresy-duplex-beau-jardin-privatif-sud-ouest-ideal-1ere-acquisition.html?search_id=1885362777085029&offset=9&page=2&sort=PRODUCT_LIST_PRICEa",
       "label": "duplex avec jardin 2",
