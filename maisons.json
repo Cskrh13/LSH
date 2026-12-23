@@ -19,7 +19,7 @@
       "label": "Duplex sans jardin",
       "city": "Andresy",
       "price": "250000",
-      "noteA": null,
+      "noteA": 2,
       "noteV": 2,
       "type": "appartement",
       "validation": "attente",
