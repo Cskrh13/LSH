@@ -8,7 +8,7 @@
       "city": "chanteloup les vignes",
       "price": "299000",
       "noteA": null,
-      "noteV": null,
+      "noteV": 4,
       "type": "maison",
       "validation": "attente",
       "createdAt": "2026-12-23T10:54:02.349Z"
