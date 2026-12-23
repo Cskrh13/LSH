@@ -2,6 +2,18 @@
   "version": 1,
   "annonces": [
     {
+      "id": "e41c2586-d87a-43ac-9255-40773a6cc38d",
+      "url": "https://www.vicenzimmobilier.fr/fiches/3-33-31_60840479/andresy-seul-mandataire-rez-de-jardin-bel-appartement.html?search_id=1885362777085029&offset=&page=1&sort=PRODUCT_LIST_PRICEa",
+      "label": "duplex jardin",
+      "city": "Andresy",
+      "price": "259000",
+      "noteA": null,
+      "noteV": null,
+      "type": "maison",
+      "validation": "attente",
+      "createdAt": "2026-12-23T10:50:19.014Z"
+    },
+    {
       "id": "f2a2a21c-4776-47ad-81c7-58de799dcee5",
       "url": "https://www.vicenzimmobilier.fr/fiches/3-33-30_61890440/andresy-triplex-de-114m2-jardin-privatif-4-chambres-compromis-appartement-maison.html?search_id=1885276287369317&offset=&",
       "label": "Triplex avec jardin",
