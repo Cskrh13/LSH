@@ -2,18 +2,6 @@
   "version": 1,
   "annonces": [
     {
-      "id": "60aea384-47dd-41b5-b5b2-2ddfdd99b8af",
-      "url": "https://www.vicenzimmobilier.fr/fiches/4-40-26_61482617/maison-5-pieces-a-vendre-a-conflans-sainte-honorine-quartier-chennevieres.html?search_id=1885362777085029&offset=15&page=2&sort=PRODUCT_LIST_PRICEa",
-      "label": "un peu chere mais sympa",
-      "city": "conflans sainte honorine",
-      "price": "299000",
-      "noteA": null,
-      "noteV": 3,
-      "type": "maison",
-      "validation": "attente",
-      "createdAt": "2026-12-23T10:53:28.607Z"
-    },
-    {
       "id": "64bad62d-f7c1-4a57-8047-4ec0980259b0",
       "url": "https://www.vicenzimmobilier.fr/fiches/3-33-30_58242401/andresy-duplex-beau-jardin-privatif-sud-ouest-ideal-1ere-acquisition.html?search_id=1885362777085029&offset=9&page=2&sort=PRODUCT_LIST_PRICEa",
       "label": "duplex avec jardin 2",
