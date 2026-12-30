@@ -12,18 +12,6 @@
       "type": "appartement",
       "validation": "attente",
       "createdAt": "2026-12-22T11:47:29.144Z"
-    },
-    {
-      "id": "fb9e4171-8fcd-4ed3-8b56-aeb904ea04f7",
-      "url": "https://www.seloger.com/annonce/achat/ile-de-france/yvelines-78/andresy-78570/26ZV4EGLN91H?utm_medium=mobile-app&utm_source=sl-android-phone&utm_campaign=on-site_message-sharing&utm_content=cdp&utm_term=sharing",
-      "label": "Appartement",
-      "city": "Andresy",
-      "price": "230000",
-      "noteA": null,
-      "noteV": 1,
-      "type": "appartement",
-      "validation": "attente",
-      "createdAt": "2026-12-22T01:17:23.999Z"
     }
   ]
 }
