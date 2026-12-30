@@ -96,18 +96,6 @@
       "type": "appartement",
       "validation": "attente",
       "createdAt": "2026-12-22T01:17:23.999Z"
-    },
-    {
-      "id": "4141e2a1-0cc7-47a7-a708-9374f042b6b0",
-      "url": "https://www.seloger.com/annonce/achat/ile-de-france/yvelines-78/beynes-78650/26RRGYUQV5ZQ?utm_medium=mobile-app&utm_source=sl-android-phone&utm_campaign=on-site_message-sharing&utm_content=cdp&utm_term=sharing",
-      "label": "A retaper",
-      "city": "Beynes",
-      "price": "179000",
-      "noteA": 3,
-      "noteV": 3,
-      "type": "maison",
-      "validation": "attente",
-      "createdAt": "2026-12-22T01:12:41.661Z"
     }
   ]
 }
