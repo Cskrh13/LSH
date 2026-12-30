@@ -2,18 +2,6 @@
   "version": 1,
   "annonces": [
     {
-      "id": "64bad62d-f7c1-4a57-8047-4ec0980259b0",
-      "url": "https://www.vicenzimmobilier.fr/fiches/3-33-30_58242401/andresy-duplex-beau-jardin-privatif-sud-ouest-ideal-1ere-acquisition.html?search_id=1885362777085029&offset=9&page=2&sort=PRODUCT_LIST_PRICEa",
-      "label": "duplex avec jardin 2",
-      "city": "Andresy",
-      "price": "269000",
-      "noteA": null,
-      "noteV": 2,
-      "type": "appartement",
-      "validation": "attente",
-      "createdAt": "2026-12-23T10:50:50.829Z"
-    },
-    {
       "id": "f2a2a21c-4776-47ad-81c7-58de799dcee5",
       "url": "https://www.vicenzimmobilier.fr/fiches/3-33-30_61890440/andresy-triplex-de-114m2-jardin-privatif-4-chambres-compromis-appartement-maison.html?search_id=1885276287369317&offset=&",
       "label": "Triplex avec jardin",
